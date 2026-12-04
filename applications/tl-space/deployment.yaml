@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kali-linux
+  namespace: tl-space
+  labels:
+    app: kali-linux
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: kali-linux
+
+  template:
+    metadata:
+      labels:
+        app: kali-linux
+
+    spec:
+      containers:
+        - name: kali
+          image: kalilinux/kali-rolling:latest
+          imagePullPolicy: Always
+
+          command:
+            - /bin/bash
+            - -c
+            - sleep infinity
+
+          stdin: true
+          tty: true
+
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: kali-workspace
