@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tl-space-config
+  namespace: tl-space
+data:
+  APP_KEY: "abacadar"
