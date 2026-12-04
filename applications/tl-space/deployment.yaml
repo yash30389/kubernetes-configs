@@ -19,6 +19,8 @@ spec:
         app: kali-linux
 
     spec:
+      nodeSelector:
+        node-type: application
       containers:
         - name: kali
           image: kalilinux/kali-rolling:latest
